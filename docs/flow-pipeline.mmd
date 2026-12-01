@@ -1,0 +1,9 @@
+flowchart LR
+  A["JNK and SPY daily prices and dividends; Treasury par yields, 2007-2026 (sha256 pinned)"] --> B["Weekly total returns; 5-year Treasury and bill returns from yields"]
+  B --> C["Credit-specific high yield: JNK net of trailing stock and Treasury betas (past 104 weeks only)"]
+  B --> D["Lead-lag: last week's credit vs this week's stocks, and the reverse"]
+  C --> D
+  C --> E["Divergence: stocks up over 4 weeks while credit-specific HY falls 1 sd"]
+  E --> F["Next 4 weeks of S&P 500; rule moves to bills, 5 bp a switch"]
+  D --> G["Verdict, split 2008-2016 vs 2017-2026"]
+  F --> G
