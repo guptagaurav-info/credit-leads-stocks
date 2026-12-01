@@ -1,0 +1,21 @@
+# Fixed before any result was computed (pre-registration, 1 Dec 2026).
+credit: JNK          # SPDR Bloomberg High Yield Bond ETF (HYG is not in the mirror)
+equity: SPY
+start: "2007-12-07"  # first full week after JNK's first price
+end: "2026-11-27"    # last complete Friday week in the mirror
+beta_window_weeks: 104   # trailing betas, past data only
+treasury_maturity: 5     # constant-maturity 5-year Treasury return built from par yields
+nw_lags: 4
+split: "2016-12-31"      # first half 2008-2016, second half 2017-2026
+divergence: {lookback_weeks: 4, z: -1.0, hold_weeks: 4}
+cost_bp_per_switch: 5
+hypotheses:
+  H1: "Last week's high-yield return predicts this week's S&P 500 return (Newey-West t > 2, positive)."
+  H2: "Last week's credit-specific high-yield return (net of stock and Treasury betas) predicts this week's S&P 500 return (t > 2, positive)."
+  H3: "When stocks rose over 4 weeks but credit-specific high yield fell more than 1 sd, the S&P 500 returns less over the next 4 weeks (t < -2)."
+  H4: "A rule that holds the S&P 500 but moves to bills during such divergences beats buy-and-hold on Sharpe after 5 bp a switch, in both halves."
+  control: "Reverse direction: last week's S&P 500 return predicts this week's high-yield return (the literature's finding: stocks lead bonds)."
+sources:
+  stock_prices.parquet: {url: "https://huggingface.co/datasets/defeatbeta/yahoo-finance-data/resolve/main/data/US/stock_prices.parquet", licence: "ODC-BY", sha256: "ef14bb755dfe0b0223d8282786940dc942cc744448b8f7511c51c12068146d5f"}
+  stock_dividend_events.parquet: {url: "https://huggingface.co/datasets/defeatbeta/yahoo-finance-data/resolve/main/data/US/stock_dividend_events.parquet", licence: "ODC-BY", sha256: "ce90a534d8832716b4435cd6c16b207f66bc8607af4e28e5d244a2f3d26cbf4f"}
+  daily_treasury_yield.parquet: {url: "https://huggingface.co/datasets/defeatbeta/yahoo-finance-data/resolve/main/data/US/daily_treasury_yield.parquet", licence: "ODC-BY", sha256: "b6bb1422328aa204afa2b1d8f5e9f8b5a218c208f853a2bf2a0a8bb56d7a91c7"}
