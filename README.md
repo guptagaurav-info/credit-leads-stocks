@@ -24,7 +24,7 @@ Pre-registered hypotheses: H1 (high yield leads stocks, t > 2) rejected (t = −
 | The product | A cross-asset divergence monitor: credit-specific high-yield return net of trailing stock and Treasury betas, a weekly divergence flag, and its running out-of-sample record |
 | Proof | 991 weeks of JNK and SPY; design fixed in advance; both halves reported; costs included |
 | Build vs buy | Days on public ETF and Treasury data; most dashboards compare raw spreads to raw equity moves |
-| Pricing logic | Illustrative: in 2017–2026, the four weeks after a divergence returned 1.7 points less than other four-week windows; on a $1bn equity sleeve, sizing down by a tenth during the 22% of weeks flagged would have moved roughly $3–4m a year at that gap; $25–50k a year per team |
+| Pricing logic | Illustrative: in 2017–2026, the four weeks after a divergence returned 1.7 points less than other four-week windows; on a $1bn equity sleeve, cutting exposure by a tenth for each flagged four-week window would have avoided about $1.7m of that shortfall per window; $25–50k a year per team |
 | Adoption risk | The signal failed in 2008–2016; it is a risk overlay to monitor, not a timing rule to trade |
 | KPI | Weeks flagged; drawdown and return in flagged vs unflagged weeks, updated out of sample |
 
